@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spoken Language Detector</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 24 24" class="logo-icon">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#6dd3ff;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <circle cx="12" cy="12" r="10" fill="url(#logoGradient)" opacity="0.2"/>
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="url(#logoGradient)"/>
+          <circle cx="12" cy="12" r="3" fill="url(#logoGradient)"/>
+          <path d="M8 12h2M14 12h2M12 8v2M12 14v2" stroke="url(#logoGradient)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Spoken Language Detector</h1>
+          <p class="tag">Record / Upload → Detect language</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Recorder -->
+      <section class="card recorder">
+        <h2>Record or Upload</h2>
+        <p class="muted">Record through mic or drag audio here</p>
+
+        <div class="controls">
+          <button id="startBtn" class="btn primary">Start Recording</button>
+          <button id="stopBtn" class="btn" disabled>Stop</button>
+          <label class="btn filebtn">
+            Upload File
+            <input id="fileInput" type="file" accept="audio/*" hidden>
+          </label>
+        </div>
+
+        <div id="dropArea" class="drop-area">
+          <p>Drop audio here</p>
+        </div>
+
+        <div class="preview-wrap">
+          <audio id="preview" controls hidden></audio>
+        </div>
+
+        <p id="status" class="status">Ready</p>
+        <pre id="log" class="log">No actions yet.</pre>
+      </section>
+
+      <!-- Result -->
+      <aside class="card result-card hidden" id="resultCard">
+        <h2>Detected Language</h2>
+        <div class="result-main">
+          <div class="lang-emoji" id="langEmoji">Search Icon</div>
+          <div>
+            <div class="lang-name" id="language">—</div> 
+            <div class="confidence">
+              <div class="bar-bg"><div id="confBar" class="bar-fill" style="width:0%"></div></div>
+              <div class="conf-text" id="confidence">—</div>
+            </div>
+          </div>
+        </div>
+        <button id="resetBtn" class="btn">Reset</button>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <small>Created by: Shashank , Suriyaa , Birtej , Bhargav</code></small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
